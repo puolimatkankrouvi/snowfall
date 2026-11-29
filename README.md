@@ -8,4 +8,5 @@ TODO:
 - [x] Angular 21 update
 - [ ] Angular 22 update
 - [x] Standalone components
+- [ ] Fix leaking coordinate subscription in Snow Service.
 - [ ] Remove unused Angular packages
