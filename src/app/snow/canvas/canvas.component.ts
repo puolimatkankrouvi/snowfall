@@ -1,9 +1,9 @@
 import { AfterViewInit, Component, ElementRef, inject, OnDestroy, signal, ViewChild } from '@angular/core';
 import { fromEvent, Observable, Subscription } from 'rxjs';
 import { debounceTime } from 'rxjs/operators';
-import { Coordinate } from 'src/app/snow/coordinate';
-import { CurrentDimensions, maxCanvasHeight, maxCanvasWidth } from 'src/app/snow/dimensions';
-import { SnowService } from 'src/app/snow/snow.service';
+import { Coordinate } from '../coordinate';
+import { CurrentDimensions, maxCanvasHeight, maxCanvasWidth } from '../dimensions';
+import { SnowService } from '../snow.service';
 
 @Component({
     selector: 'snow-canvas',

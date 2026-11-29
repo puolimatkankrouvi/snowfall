@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { SnowService } from 'src/app/snow/snow.service';
+import { SnowService } from '../snow.service';
 
 @Component({
     selector: 'snow-settings',
