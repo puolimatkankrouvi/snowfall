@@ -1,8 +1,8 @@
 import { Injectable, signal } from '@angular/core';
 import { Observable, Subject, Subscription, timer } from 'rxjs';
 import { map } from 'rxjs/operators';
-import { Coordinate, CoordinateAtTop } from 'src/app/snow/coordinate';
-import { CurrentAndOldDimensions, CurrentDimensions, maxCanvasHeight, maxCanvasWidth } from 'src/app/snow/dimensions';
+import { Coordinate, CoordinateAtTop } from './coordinate';
+import { CurrentAndOldDimensions, CurrentDimensions, maxCanvasHeight, maxCanvasWidth } from './dimensions';
 
 @Injectable()
 export class SnowService { 

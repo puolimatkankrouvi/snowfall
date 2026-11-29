@@ -1,11 +1,10 @@
 import { Component, inject } from '@angular/core';
-import { SnowService } from 'src/app/snow/snow.service';
+import { SnowService } from '../snow.service';
 
 @Component({
     selector: 'snow-settings',
     templateUrl: './snow-settings.component.html',
-    styleUrls: ['./snow-settings.component.less'],
-    standalone: true
+    styleUrl: './snow-settings.component.less',
 })
 export class SnowSettingsComponent {
   private readonly snowService: SnowService = inject(SnowService);
