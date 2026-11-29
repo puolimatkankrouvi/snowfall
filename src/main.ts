@@ -1,13 +1,11 @@
-import { importProvidersFrom, provideZonelessChangeDetection } from '@angular/core';
+import { provideZonelessChangeDetection } from '@angular/core';
 
 
-import { BrowserModule, bootstrapApplication } from '@angular/platform-browser';
-import { SnowModule } from 'src/app/snow/snow.module';
+import { bootstrapApplication } from '@angular/platform-browser';
 import { AppComponent } from './app/app.component';
 
 bootstrapApplication(AppComponent, {
     providers: [
-      importProvidersFrom(BrowserModule, SnowModule),
       provideZonelessChangeDetection()
     ]
 })
