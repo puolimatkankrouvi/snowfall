@@ -5,7 +5,6 @@ import { SnowService } from 'src/app/snow/snow.service';
     selector: 'snow-settings',
     templateUrl: './snow-settings.component.html',
     styleUrl: './snow-settings.component.less',
-    standalone: true
 })
 export class SnowSettingsComponent {
   private readonly snowService: SnowService = inject(SnowService);

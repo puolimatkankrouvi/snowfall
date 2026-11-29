@@ -9,7 +9,6 @@ import { SnowService } from 'src/app/snow/snow.service';
     selector: 'snow-canvas',
     templateUrl: './canvas.component.html',
     styleUrl: './canvas.component.less',
-    standalone: true
 })
 export class CanvasComponent implements OnDestroy, AfterViewInit {
   @ViewChild('canvasEl') canvasEl!: ElementRef;
