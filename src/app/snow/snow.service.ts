@@ -43,7 +43,7 @@ export class SnowService {
     const oldWidth = this.canvasDimensions().width;
     const oldHeight = this.canvasDimensions().height;
 
-    if (width !== oldWidth && height !== oldHeight) {
+    if (width !== oldWidth || height !== oldHeight) {
       this.coordinateGeneration$.unsubscribe()
       this.adjustSnowflakeCoordinatesToCanvasSize({ width, oldWidth, height, oldHeight });
       this.#canvasDimensions.set({ width, height });
