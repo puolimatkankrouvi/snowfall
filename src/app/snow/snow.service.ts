@@ -1,11 +1,14 @@
-import { Injectable, signal } from '@angular/core';
+import { DestroyRef, inject, Injectable, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Observable, Subject, Subscription, timer } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { Coordinate, CoordinateAtTop } from './coordinate';
 import { CurrentAndOldDimensions, CurrentDimensions, maxCanvasHeight, maxCanvasWidth } from './dimensions';
 
 @Injectable()
-export class SnowService { 
+export class SnowService {
+  private readonly destroyReference = inject(DestroyRef);
+
   private snowflakeCoordinates: Array<Coordinate> = new Array<Coordinate>();
   public snowflakeCoordinateChanges$ = new Subject<ReadonlyArray<Coordinate>>();
   private coordinateGeneration$: Subscription;
@@ -18,7 +21,14 @@ export class SnowService {
 
   constructor() {  
     this.coordinateGeneration$ = this.startSnowGeneration();
-    timer(700, 700).subscribe(() => this.moveSnowflakeCoordinatesDown());
+    timer(700, 700)
+      .pipe(takeUntilDestroyed(this.destroyReference))
+      .subscribe(() => this.moveSnowflakeCoordinatesDown());
+
+    this.destroyReference.onDestroy(() => {
+      this.coordinateGeneration$.unsubscribe();
+      this.snowflakeCoordinateChanges$.complete();
+    });
   }
 
   public setDensity(density: number) {
@@ -43,7 +53,8 @@ export class SnowService {
 
   private startSnowGeneration(): Subscription {
     return generateCoordinate(this.density(), this.canvasDimensions().width)
-          .subscribe((xCoordinate: number) => this.addNewSnowflakeCoordinate(xCoordinate));
+      .pipe(takeUntilDestroyed(this.destroyReference))
+      .subscribe((xCoordinate: number) => this.addNewSnowflakeCoordinate(xCoordinate));
   }
 
   private addNewSnowflakeCoordinate(xCoordinate: number) {
