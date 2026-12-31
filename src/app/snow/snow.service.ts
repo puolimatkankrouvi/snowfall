@@ -67,7 +67,7 @@ export class SnowService {
     for (let i = 0; i < this.snowflakeCoordinates.length; i++) {
       const snowflakeCoordinate = this.snowflakeCoordinates[i];
       const widthRatio = dimensions.width / dimensions.oldWidth;
-      const heightRatio = dimensions.height /dimensions. oldHeight;
+      const heightRatio = dimensions.height / dimensions.oldHeight;
       this.snowflakeCoordinates[i] = {
         x: snowflakeCoordinate.x * widthRatio,
         y: snowflakeCoordinate.y * heightRatio,
